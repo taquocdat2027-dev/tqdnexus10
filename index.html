@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ NEXUS KEY - Gaming Edition</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0f;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Background hiệu ứng grid và glow */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                linear-gradient(rgba(0, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(120, 80, 255, 0.08), transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            background: rgba(10, 10, 20, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 40px;
+            padding: 45px 35px 40px;
+            max-width: 520px;
+            width: 100%;
+            border: 1px solid rgba(0, 255, 255, 0.15);
+            box-shadow: 0 0 60px rgba(0, 200, 255, 0.08), inset 0 0 40px rgba(0, 200, 255, 0.03);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #00f0ff, #a855f7, #ff007f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+            text-shadow: 0 0 40px rgba(0, 240, 255, 0.2);
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            0% { filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.2)); }
+            100% { filter: drop-shadow(0 0 30px rgba(168, 85, 247, 0.4)); }
+        }
+
+        /* Key display - hiệu ứng neon gaming */
+        .key-box {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 24px;
+            padding: 30px 20px;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(0, 255, 255, 0.1);
+            box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(0, 200, 255, 0.05);
+            margin-bottom: 32px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .key-box::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: conic-gradient(from 0deg, #00f0ff, #a855f7, #ff007f, #00f0ff);
+            border-radius: 24px;
+            opacity: 0.15;
+            animation: spinBorder 6s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes spinBorder {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .key-text {
+            position: relative;
+            z-index: 1;
+            font-size: 30px;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            letter-spacing: 1px;
+            color: #e0f0ff;
+            text-shadow:
+                0 0 10px rgba(0, 240, 255, 0.4),
+                0 0 20px rgba(0, 240, 255, 0.2),
+                0 0 40px rgba(168, 85, 247, 0.2);
+            word-break: break-all;
+            transition: all 0.3s ease;
+        }
+
+        /* Hiệu ứng chữ liwhich (shimmer/glow chạy) */
+        .key-text.neon-glow {
+            animation: neonPulse 1.8s ease-in-out infinite alternate, shimmer 3s linear infinite;
+            background: linear-gradient(135deg, #00f0ff, #a855f7, #ff007f, #00f0ff);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: none;
+            filter: drop-shadow(0 0 20px rgba(0, 240, 255, 0.4));
+        }
+
+        @keyframes neonPulse {
+            0% { filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.3)); }
+            100% { filter: drop-shadow(0 0 30px rgba(168, 85, 247, 0.6)); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .key-text.placeholder {
+            font-size: 18px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.2);
+            -webkit-text-fill-color: rgba(255, 255, 255, 0.2);
+            background: none;
+            text-shadow: none;
+            animation: none;
+            filter: none;
+        }
+
+        .key-text.pop {
+            animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), neonPulse 1.8s ease-in-out infinite alternate, shimmer 3s linear infinite;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.6) rotate(-4deg); opacity: 0.2; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        /* Nút bấm - gaming style */
+        .btn {
+            width: 100%;
+            padding: 18px 20px;
+            border: none;
+            border-radius: 20px;
+            font-size: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            background: linear-gradient(135deg, #00c8ff, #7c3aed);
+            color: #fff;
+            box-shadow: 0 0 30px rgba(0, 200, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: conic-gradient(from 0deg, #00f0ff, #a855f7, #ff007f, #00f0ff);
+            border-radius: 20px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: -1;
+            filter: blur(4px);
+        }
+
+        .btn:hover::after {
+            opacity: 0.6;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: 0 0 50px rgba(0, 200, 255, 0.3);
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+            box-shadow: 0 0 20px rgba(0, 200, 255, 0.2);
+        }
+
+        .btn.copy-mode {
+            background: linear-gradient(135deg, #00f260, #0575e6);
+            box-shadow: 0 0 30px rgba(0, 242, 96, 0.2);
+        }
+
+        .btn.copy-mode:hover {
+            box-shadow: 0 0 50px rgba(0, 242, 96, 0.4);
+        }
+
+        /* Toast thông báo */
+        .toast {
+            margin-top: 18px;
+            color: #00f260;
+            font-size: 15px;
+            font-weight: 600;
+            height: 26px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            text-shadow: 0 0 20px rgba(0, 242, 96, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        /* Ẩn textarea */
+        #keyInput {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px 30px;
+            }
+            h1 {
+                font-size: 22px;
+            }
+            .key-text {
+                font-size: 22px;
+            }
+            .btn {
+                font-size: 17px;
+                padding: 15px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>⚡ NEXUS KEY</h1>
+
+        <div class="key-box" id="keyBox">
+            <div class="key-text placeholder" id="keyDisplay">✨ NHẤN NÚT BÊN DƯỚI</div>
+        </div>
+
+        <button class="btn" id="actionBtn">Lấy key</button>
+        <div class="toast" id="copyToast">✅ Đã sao chép!</div>
+    </div>
+
+    <!-- Ẩn textarea chứa danh sách key (900 key) -->
+    <textarea id="keyInput">
+TQĐNEXUS8K2P
+TQĐNEXUSM9X4
+TQĐNEXUSB7W1
+TQĐNEXUS5J8R
+TQĐNEXUSK3L9
+TQĐNEXUS7H2M
+TQĐNEXUSV4N8
+TQĐNEXUS9P1Q
+TQĐNEXUSW2Z6
+TQĐNEXUSR8T3
+TQĐNEXUS4Y7C
+TQĐNEXUSG1F9
+TQĐNEXUSD6K2
+TQĐNEXUSL3M8
+TQĐNEXUS8X5V
+TQĐNEXUSN2P7
+TQĐNEXUS1R9W
+TQĐNEXUSJ4T6
+TQĐNEXUS3K8B
+TQĐNEXUSC7V1
+TQĐNEXUSH9M3
+TQĐNEXUS2P4Y
+TQĐNEXUS6W8Z
+TQĐNEXUSF1R5
+TQĐNEXUSX9T2
+TQĐNEXUS3K7M
+TQĐNEXUSL8N4
+TQĐNEXUS5V2P
+TQĐNEXUS1Q9R
+TQĐNEXUS8Y3C
+TQĐNEXUSJ6K1
+TQĐNEXUS9M4W
+TQĐNEXUSB2T8
+TQĐNEXUSR5V3
+TQĐNEXUS7P1Z
+TQĐNEXUS4K9M
+TQĐNEXUS8N2W
+TQĐNEXUSC3R6
+TQĐNEXUST7X1
+TQĐNEXUS1M9P
+TQĐNEXUSK4V8
+TQĐNEXUS9B2R
+TQĐNEXUS6T5W
+TQĐNEXUSP3Y7
+TQĐNEXUS2Z8K
+TQĐNEXUSR1M9
+TQĐNEXUS7W4C
+TQĐNEXUS5X2N
+TQĐNEXUS8K3P
+TQĐNEXUSV9T1
+TQĐNEXUS3L6M
+TQĐNEXUSF8R4
+TQĐNEXUS1Y7W
+TQĐNEXUS9P2K
+TQĐNEXUSB4M8
+TQĐNEXUS6Z1T
+TQĐNEXUSR3X9
+TQĐNEXUS8C2V
+TQĐNEXUS7K5P
+TQĐNEXUS1N9M
+TQĐNEXUSP4R8
+TQĐNEXUS2W6Y
+TQĐNEXUS9T3K
+TQĐNEXUS8M1C
+TQĐNEXUSB7R5
+TQĐNEXUS4V9Z
+TQĐNEXUS1K3P
+TQĐNEXUS6Y8M
+TQĐNEXUSP2T7
+TQĐNEXUS9R5W
+TQĐNEXUS3C1K
+TQĐNEXUSB8M4
+TQĐNEXUS7V2Z
+TQĐNEXUS4T9P
+TQĐNEXUS1X3R
+TQĐNEXUS6K8M
+TQĐNEXUSP9Y2
+TQĐNEXUS5R1W
+TQĐNEXUS3Z7C
+TQĐNEXUSB2M9
+TQĐNEXUS8T4K
+TQĐNEXUS1V6P
+TQĐNEXUS9Y3R
+TQĐNEXUS4M7Z
+TQĐNEXUS6P1C
+TQĐNEXUSB8K5
+TQĐNEXUS2R9T
+TQĐNEXUS7W3M
+TQĐNEXUS1P8V
+TQĐNEXUS5Z2K
+TQĐNEXUS9K4R
+TQĐNEXUS3T7M
+TQĐNEXUSB1Y9
+TQĐNEXUS8V5C
+TQĐNEXUS2M6P
+TQĐNEXUS7R4Z
+TQĐNEXUS1W9K
+TQĐNEXUS6T2M
+TQĐNEXUSP8C3
+TQĐNEXUS4Y1R
+TQĐNEXUS9K2V
+TQĐNEXUS3R8W
+TQĐNEXUS7M1P
+TQĐNEXUSB4Z6
+TQĐNEXUS1T9C
+TQĐNEXUS8Y5K
+TQĐNEXUS2P7R
+TQĐNEXUS6V3M
+TQĐNEXUSP1W8
+TQĐNEXUS5C9Z
+TQĐNEXUS9M2K
+TQĐNEXUS4R7T
+TQĐNEXUSB8P3
+TQĐNEXUS1Z6W
+TQĐNEXUS7K4Y
+TQĐNEXUS3V9M
+TQĐNEXUS8C2R
+TQĐNEXUS6P5Z
+TQĐNEXUSP1T8
+TQĐNEXUS2M9K
+TQĐNEXUS9R4W
+TQĐNEXUSB7Y3
+TQĐNEXUS5K1P
+TQĐNEXUS8V6M
+TQĐNEXUS3Z2R
+TQĐNEXUS1P9T
+TQĐNEXUS6C4K
+TQĐNEXUSP8W2
+TQĐNEXUS7M5Z
+TQĐNEXUS4R1Y
+TQĐNEXUS9V8K
+TQĐNEXUSB3P6
+TQĐNEXUS2T9M
+TQĐNEXUS8Z4R
+TQĐNEXUS1K7W
+TQĐNEXUS6Y3C
+TQĐNEXUSP5M8
+TQĐNEXUS7R2K
+TQĐNEXUS4W9V
+TQĐNEXUS9P1Z
+TQĐNEXUSB6K3
+TQĐNEXUS2R8M
+TQĐNEXUS8T5W
+TQĐNEXUS1Y2C
+TQĐNEXUS7P9K
+TQĐNEXUS3M4R
+TQĐNEXUS6Z1V
+TQĐNEXUSP8T2
+TQĐNEXUS5K9W
+TQĐNEXUS9C3M
+TQĐNEXUSB1R7
+TQĐNEXUS4P8Z
+TQĐNEXUS8M2K
+TQĐNEXUS2W9T
+TQĐNEXUS7Y4C
+TQĐNEXUS3R1P
+TQĐNEXUS6V8M
+TQĐNEXUSP9Z2
+TQĐNEXUS5K3W
+TQĐNEXUS8M7R
+TQĐNEXUS1T4K
+TQĐNEXUS9P2V
+TQĐNEXUSB6Z8
+TQĐNEXUS3Y1M
+TQĐNEXUS7R9C
+TQĐNEXUS4K2W
+TQĐNEXUS8V5P
+TQĐNEXUS2M7Z
+TQĐNEXUSP1R9
+TQĐNEXUS6T3K
+TQĐNEXUS9Y8M
+TQĐNEXUSB4C1
+TQĐNEXUS3P6R
+TQĐNEXUS8Z2W
+TQĐNEXUS1M9K
+TQĐNEXUS7V4T
+TQĐNEXUS5R2Z
+TQĐNEXUSP8Y3
+TQĐNEXUS2K6M
+TQĐNEXUS9W1P
+TQĐNEXUSB7R4
+TQĐNEXUS3C9Z
+TQĐNEXUS8K1T
+TQĐNEXUS4M5V
+TQĐNEXUS1R8Y
+TQĐNEXUS6P2K
+TQĐNEXUSP9M7
+TQĐNEXUS5Z3R
+TQĐNEXUS8W1C
+TQĐNEXUS2T6K
+TQĐNEXUS9K4Z
+TQĐNEXUSB1P8
+TQĐNEXUS7M2V
+TQĐNEXUS3R9T
+TQĐNEXUS8Y5C
+TQĐNEXUS4K1M
+TQĐNEXUS1V7P
+TQĐNEXUS6Z4R
+TQĐNEXUSP2W9
+TQĐNEXUS5T8K
+NEXUSTQĐ8K2P1
+NEXUSTQĐM9X42
+NEXUSTQĐB7W13
+NEXUSTQĐ5J8R4
+NEXUSTQĐK3L95
+NEXUSTQĐ7H2M6
+NEXUSTQĐV4N87
+NEXUSTQĐ9P1Q8
+NEXUSTQĐW2Z69
+NEXUSTQĐR8T30
+NEXUSTQĐ4Y7C1
+NEXUSTQĐG1F92
+NEXUSTQĐD6K23
+NEXUSTQĐL3M84
+NEXUSTQĐ8X5V5
+NEXUSTQĐN2P76
+NEXUSTQĐ1R9W7
+NEXUSTQĐJ4T68
+NEXUSTQĐ3K8B9
+NEXUSTQĐC7V10
+NEXUSTQĐH9M31
+NEXUSTQĐ2P4Y2
+NEXUSTQĐ6W8Z3
+NEXUSTQĐF1R54
+NEXUSTQĐX9T25
+NEXUSTQĐ3K7M6
+NEXUSTQĐL8N47
+NEXUSTQĐ5V2P8
+NEXUSTQĐ1Q9R9
+NEXUSTQĐ8Y3C0
+9KTQĐNEXUS2P8
+4MTQĐNEXUS7W1
+1ZTQĐNEXUS9K5
+8RTQĐNEXUS3Y2
+5VTQĐNEXUS6C9
+2PTQĐNEXUS8M4
+7WTQĐNEXUS1Z3
+3KTQĐNEXUS9R8
+6YTQĐNEXUS4P1
+8CTQĐNEXUS2M7
+1MTQĐNEXUS9T5
+5ZTQĐNEXUS3K2
+9PTQĐNEXUS8R4
+2WTQĐNEXUS7Y1
+4KTQĐNEXUS1M9
+7RTQĐNEXUS6V3
+3ZTQĐNEXUS8P2
+8YTQĐNEXUS5C4
+1PTQĐNEXUS9K7
+6MTQĐNEXUS2R8
+TQĐ8K2PNEXUS
+TQĐM9X4NEXUS
+TQĐB7W1NEXUS
+TQĐ5J8RNEXUS
+TQĐK3L9NEXUS
+TQĐ7H2MNEXUS
+TQĐV4N8NEXUS
+TQĐ9P1QNEXUS
+TQĐW2Z6NEXUS
+TQĐR8T3NEXUS
+TQĐ4Y7CNEXUS
+TQĐG1F9NEXUS
+TQĐD6K2NEXUS
+TQĐL3M8NEXUS
+TQĐ8X5VNEXUS
+TQĐN2P7NEXUS
+TQĐ1R9WNEXUS
+TQĐJ4T6NEXUS
+TQĐ3K8BNEXUS
+TQĐC7V1NEXUS
+NEXUS8K2PTQĐ
+NEXUSM9X4TQĐ
+NEXUSB7W1TQĐ
+NEXUS5J8RTQĐ
+NEXUSK3L9TQĐ
+NEXUS7H2MTQĐ
+NEXUSV4N8TQĐ
+NEXUS9P1QTQĐ
+NEXUSW2Z6TQĐ
+NEXUSR8T3TQĐ
+NEXUS4Y7CTQĐ
+NEXUSG1F9TQĐ
+NEXUSD6K2TQĐ
+NEXUSL3M8TQĐ
+NEXUS8X5VTQĐ
+NEXUSN2P7TQĐ
+NEXUS1R9WTQĐ
+NEXUSJ4T6TQĐ
+NEXUS3K8BTQĐ
+NEXUSC7V1TQĐ
+TQĐNEXUSK9P2
+TQĐNEXUS7M4R
+TQĐNEXUSB1Z8
+TQĐNEXUS3W6Y
+TQĐNEXUS8P2T
+TQĐNEXUS5C9K
+TQĐNEXUS1R7M
+TQĐNEXUS9V4Z
+TQĐNEXUS2Y8P
+TQĐNEXUS6K3R
+    </textarea>
+
+    <script>
+        (function() {
+            'use strict';
+
+            const textarea = document.getElementById('keyInput');
+            const keyDisplay = document.getElementById('keyDisplay');
+            const actionBtn = document.getElementById('actionBtn');
+            const copyToast = document.getElementById('copyToast');
+
+            // Parse keys
+            function getKeys() {
+                const raw = textarea.value;
+                return raw.split(/\r?\n/)
+                    .map(line => line.trim())
+                    .filter(line => line.length > 0 && line.includes('TQĐ') && line.includes('NEXUS'));
+            }
+
+            let keys = getKeys();
+            let currentKey = null;
+
+            function showToast(msg) {
+                copyToast.textContent = msg;
+                copyToast.classList.add('show');
+                clearTimeout(window.toastTimer);
+                window.toastTimer = setTimeout(() => {
+                    copyToast.classList.remove('show');
+                }, 2000);
+            }
+
+            function pickRandomKey() {
+                if (keys.length === 0) {
+                    keyDisplay.textContent = '⚠️ KHÔNG CÓ KEY!';
+                    keyDisplay.className = 'key-text';
+                    return null;
+                }
+                const idx = Math.floor(Math.random() * keys.length);
+                const chosen = keys[idx];
+                keyDisplay.textContent = chosen;
+                // Xóa class placeholder, thêm neon và pop
+                keyDisplay.className = 'key-text neon-glow pop';
+                // Tự động xóa class pop sau animation để không lặp
+                setTimeout(() => {
+                    keyDisplay.classList.remove('pop');
+                }, 500);
+                return chosen;
+            }
+
+            function copyKey(text) {
+                if (!text) return;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(() => {
+                        showToast('✅ Đã sao chép!');
+                    }).catch(() => {
+                        fallbackCopy(text);
+                    });
+                } else {
+                    fallbackCopy(text);
+                }
+            }
+
+            function fallbackCopy(text) {
+                const temp = document.createElement('textarea');
+                temp.value = text;
+                document.body.appendChild(temp);
+                temp.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('✅ Đã sao chép!');
+                } catch (e) {
+                    showToast('❌ Sao chép thất bại');
+                }
+                document.body.removeChild(temp);
+            }
+
+            // Button handler
+            actionBtn.addEventListener('click', function() {
+                if (this.textContent === 'Lấy key') {
+                    const key = pickRandomKey();
+                    if (key) {
+                        currentKey = key;
+                        this.textContent = 'Sao chép key';
+                        this.classList.add('copy-mode');
+                    }
+                } else {
+                    // Copy mode
+                    if (currentKey) {
+                        copyKey(currentKey);
+                    } else {
+                        // fallback
+                        const key = pickRandomKey();
+                        if (key) {
+                            currentKey = key;
+                            copyKey(key);
+                        }
+                    }
+                }
+            });
+
+            // Click on key box to copy
+            document.getElementById('keyBox').addEventListener('click', function() {
+                if (currentKey) {
+                    copyKey(currentKey);
+                }
+            });
+
+            // Initial state
+            actionBtn.textContent = 'Lấy key';
+            actionBtn.classList.remove('copy-mode');
+            keyDisplay.textContent = '✨ NHẤN NÚT BÊN DƯỚI';
+            keyDisplay.className = 'key-text placeholder';
+
+            console.log('✅ Gaming Edition sẵn sàng, tổng key:', keys.length);
+        })();
+    </script>
+
+</body>
+</html>
